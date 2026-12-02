@@ -1,0 +1,9 @@
+.git
+.github
+.env
+.env.*
+**/node_modules
+**/dist
+server/data
+submission.zip
+*.log

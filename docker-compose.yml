@@ -1,0 +1,16 @@
+services:
+  tandem:
+    build: .
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      PORT: 4000
+      DATA_DIR: /app/server/data
+      NODE_ENV: production
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI in the project .env file}
+    volumes:
+      - tandem-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  tandem-data:
